@@ -34,8 +34,12 @@ def _register_blueprints(app):
     from app.expenses import expenses_bp
     from app.trips import trips_bp
     from app.vehicles.routes import vehicle_bp
+    from app.maintenance import maintenance_bp
+    from app.fuel import fuel_bp
 
     app.register_blueprint(drivers_bp, url_prefix="/api/drivers")
     app.register_blueprint(trips_bp, url_prefix="/api/trips")
     app.register_blueprint(expenses_bp, url_prefix="/api/expenses")
     app.register_blueprint(vehicle_bp, url_prefix="/api/vehicles")
+    app.register_blueprint(maintenance_bp, url_prefix="/api/maintenance")
+    app.register_blueprint(fuel_bp, url_prefix="/api/fuel")

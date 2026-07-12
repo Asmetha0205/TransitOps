@@ -88,12 +88,51 @@ Base URL: `http://localhost:5000/api`
 
 `available`, `on_trip`, `off_duty`, `suspended`
 
+## Maintenance (Member 4 / Member 1)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/maintenance` | List maintenance records (`?vehicle_id=`, `?status=`) |
+| GET | `/maintenance/:id` | Get maintenance record by ID |
+| POST | `/maintenance` | Create a maintenance record (Vehicle -> In Shop) |
+| POST | `/maintenance/:id/complete` | Complete maintenance (Vehicle -> Available unless Retired) |
+| DELETE | `/maintenance/:id` | Delete a maintenance record |
+
+### Maintenance payload
+
+```json
+{
+  "vehicle_id": 1,
+  "maintenance_type": "Preventive",
+  "description": "Oil filter and engine check",
+  "date": "2026-07-12"
+}
+```
+
+## Fuel Management (Member 4 / Member 1)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/fuel` | List fuel logs (`?vehicle_id=`) |
+| POST | `/fuel` | Create a fuel log (Calculates Fuel Cost & Fuel Consumption) |
+| DELETE | `/fuel/:id` | Delete a fuel log |
+
+### Fuel payload
+
+```json
+{
+  "vehicle_id": 1,
+  "liters": 50.0,
+  "cost": 1.5,
+  "odometer": 12000,
+  "date": "2026-07-12"
+}
+```
+
 ## Planned Modules (other members)
 
 - Authentication — Member 1
-- Vehicles — Member 2
-- Maintenance — Member 1
-- Fuel — Member 1
+- Vehicles — Member 2 (Complete)
 - Reports — Member 1
 
 ### Vehicle/Driver status values for trip integration

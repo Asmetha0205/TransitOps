@@ -8,15 +8,15 @@ TransitOps is a fleet management platform covering vehicles, drivers, trips, mai
 
 ## Planned Modules
 
-| Module | Description |
-|--------|-------------|
-| **Authentication** | User login, JWT-based session management |
-| **Vehicles** | Fleet registry, status tracking, assignments |
-| **Drivers** | Driver profiles, license info, availability |
-| **Trips** | Trip scheduling, route tracking, completion |
-| **Maintenance** | Service records, schedules, cost tracking |
-| **Fuel** | Fuel consumption logs and expense tracking |
-| **Reports** | Analytics dashboards and exportable reports |
+| Module | Description | Status |
+|--------|-------------|--------|
+| **Authentication** | User login, JWT-based session management | Planned |
+| **Vehicles** | Fleet registry, status tracking, assignments | Completed |
+| **Drivers** | Driver profiles, license info, availability | Completed |
+| **Trips** | Trip scheduling, route tracking, completion | Completed |
+| **Maintenance** | Service records, schedules, cost tracking | Completed |
+| **Fuel** | Fuel consumption logs and expense tracking | Completed |
+| **Reports** | Analytics dashboards and exportable reports | Planned |
 
 ## Non-Functional Requirements
 

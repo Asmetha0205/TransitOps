@@ -1,8 +1,6 @@
-import axios from 'axios';
+import api from './api';
 
-// Base API URL - update this based on your backend configuration
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-const VEHICLE_API_URL = `${API_BASE_URL}/api/vehicles`;
+const VEHICLE_API_URL = '/vehicles';
 
 /**
  * Vehicle Service - Handles all vehicle-related API calls
@@ -14,7 +12,7 @@ class VehicleService {
    */
   async getVehicles() {
     try {
-      const response = await axios.get(VEHICLE_API_URL);
+      const response = await api.get(VEHICLE_API_URL);
       
       if (response.data.success) {
         return response.data.data;
@@ -34,7 +32,7 @@ class VehicleService {
    */
   async getVehicle(vehicleId) {
     try {
-      const response = await axios.get(`${VEHICLE_API_URL}/${vehicleId}`);
+      const response = await api.get(`${VEHICLE_API_URL}/${vehicleId}`);
       
       if (response.data.success) {
         return response.data.data;
@@ -54,7 +52,7 @@ class VehicleService {
    */
   async createVehicle(vehicleData) {
     try {
-      const response = await axios.post(VEHICLE_API_URL, vehicleData);
+      const response = await api.post(VEHICLE_API_URL, vehicleData);
       
       if (response.data.success) {
         return response.data.data;
@@ -75,7 +73,7 @@ class VehicleService {
    */
   async updateVehicle(vehicleId, vehicleData) {
     try {
-      const response = await axios.put(`${VEHICLE_API_URL}/${vehicleId}`, vehicleData);
+      const response = await api.put(`${VEHICLE_API_URL}/${vehicleId}`, vehicleData);
       
       if (response.data.success) {
         return response.data.data;
@@ -95,7 +93,7 @@ class VehicleService {
    */
   async deleteVehicle(vehicleId) {
     try {
-      const response = await axios.delete(`${VEHICLE_API_URL}/${vehicleId}`);
+      const response = await api.delete(`${VEHICLE_API_URL}/${vehicleId}`);
       
       if (response.data.success) {
         return response.data;

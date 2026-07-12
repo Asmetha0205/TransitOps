@@ -7,6 +7,10 @@ import ExpenseForm from "@/pages/expenses/ExpenseForm";
 import DriverList from "@/pages/drivers/DriverList";
 import DriverForm from "@/pages/drivers/DriverForm";
 import VehiclePage from "./pages/vehicles/VehiclePage";
+import MaintenanceList from "@/pages/maintenance/MaintenanceList";
+import MaintenanceForm from "@/pages/maintenance/MaintenanceForm";
+import FuelList from "@/pages/fuel/FuelList";
+import FuelForm from "@/pages/fuel/FuelForm";
 
 function App() {
   return (
@@ -28,6 +32,12 @@ function App() {
               <Link to="/vehicles" className="text-muted-foreground hover:text-foreground">
                 Vehicles
               </Link>
+              <Link to="/maintenance" className="text-muted-foreground hover:text-foreground">
+                Maintenance
+              </Link>
+              <Link to="/fuel" className="text-muted-foreground hover:text-foreground">
+                Fuel
+              </Link>
             </nav>
           </div>
         </header>
@@ -44,6 +54,10 @@ function App() {
           <Route path="/drivers/new" element={<DriverForm />} />
           <Route path="/drivers/:id/edit" element={<DriverForm />} />
           <Route path="/vehicles" element={<VehiclePage />} />
+          <Route path="/maintenance" element={<MaintenanceList />} />
+          <Route path="/maintenance/new" element={<MaintenanceForm />} />
+          <Route path="/fuel" element={<FuelList />} />
+          <Route path="/fuel/new" element={<FuelForm />} />
         </Routes>
       </div>
     </BrowserRouter>
