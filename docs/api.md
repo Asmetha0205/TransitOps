@@ -1,13 +1,77 @@
 # API Documentation
 
-API specifications for TransitOps will be documented here as endpoints are implemented.
+Base URL: `http://localhost:5000/api`
 
-## Planned Modules
+## Trips (Member 4)
 
-- Authentication
-- Vehicles
-- Drivers
-- Trips
-- Maintenance
-- Fuel
-- Reports
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/trips` | List trips (`?status=`, `?search=`) |
+| GET | `/trips/:id` | Get trip by ID |
+| POST | `/trips` | Create draft trip |
+| PUT | `/trips/:id` | Update draft trip |
+| DELETE | `/trips/:id` | Delete draft trip |
+| POST | `/trips/:id/dispatch` | Dispatch trip (validates vehicle/driver) |
+| POST | `/trips/:id/complete` | Complete dispatched trip |
+| POST | `/trips/:id/cancel` | Cancel draft/dispatched trip |
+
+### Trip payload
+
+```json
+{
+  "source": "Mumbai",
+  "destination": "Pune",
+  "vehicle_id": 1,
+  "driver_id": 1,
+  "cargo_weight": 500,
+  "planned_distance": 150
+}
+```
+
+### Trip status values
+
+`draft`, `dispatched`, `completed`, `cancelled`
+
+## Expenses (Member 4)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/expenses` | List expenses (`?category=`, `?trip_id=`, `?search=`) |
+| GET | `/expenses/summary` | Total operational cost |
+| GET | `/expenses/categories` | Expense category list |
+| GET | `/expenses/:id` | Get expense by ID |
+| POST | `/expenses` | Create expense |
+| PUT | `/expenses/:id` | Update expense |
+| DELETE | `/expenses/:id` | Delete expense |
+
+### Expense categories
+
+`toll`, `parking`, `insurance`, `maintenance_expense`, `miscellaneous`
+
+### Expense payload
+
+```json
+{
+  "category": "toll",
+  "amount": 250,
+  "expense_date": "2026-07-12",
+  "trip_id": 1,
+  "description": "Highway toll"
+}
+```
+
+## Planned Modules (other members)
+
+- Authentication — Member 1
+- Vehicles — Member 2
+- Drivers — Member 3
+- Maintenance — Member 1
+- Fuel — Member 1
+- Reports — Member 1
+
+### Vehicle/Driver status values for trip integration
+
+Member 2/3 should use these DB status values:
+
+- Vehicle: `available`, `on_trip`, `in_shop`, `retired`
+- Driver: `available`, `on_trip`, `off_duty`, `suspended`

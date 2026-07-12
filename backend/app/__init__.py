@@ -21,4 +21,17 @@ def create_app(config_name=None):
         resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"].split(",")}},
     )
 
+    _register_blueprints(app)
+
+    with app.app_context():
+        db.create_all()
+
     return app
+
+
+def _register_blueprints(app):
+    from app.expenses import expenses_bp
+    from app.trips import trips_bp
+
+    app.register_blueprint(trips_bp, url_prefix="/api/trips")
+    app.register_blueprint(expenses_bp, url_prefix="/api/expenses")
