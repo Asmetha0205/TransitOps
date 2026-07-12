@@ -60,11 +60,38 @@ Base URL: `http://localhost:5000/api`
 }
 ```
 
+## Drivers (Member 3)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/drivers` | List drivers (`?status=`, `?search=`) |
+| GET | `/drivers/:id` | Get driver by ID |
+| POST | `/drivers` | Create driver |
+| PUT | `/drivers/:id` | Update driver |
+| DELETE | `/drivers/:id` | Delete driver |
+
+### Driver payload
+
+```json
+{
+  "name": "Raj Kumar",
+  "license_number": "DL-2024-001",
+  "license_category": "HMV",
+  "license_expiry_date": "2027-12-31",
+  "contact_number": "9876543210",
+  "safety_score": 95.5,
+  "status": "available"
+}
+```
+
+### Driver status values
+
+`available`, `on_trip`, `off_duty`, `suspended`
+
 ## Planned Modules (other members)
 
 - Authentication — Member 1
 - Vehicles — Member 2
-- Drivers — Member 3
 - Maintenance — Member 1
 - Fuel — Member 1
 - Reports — Member 1

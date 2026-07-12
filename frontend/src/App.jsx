@@ -4,6 +4,8 @@ import TripList from "@/pages/trips/TripList";
 import TripForm from "@/pages/trips/TripForm";
 import ExpenseList from "@/pages/expenses/ExpenseList";
 import ExpenseForm from "@/pages/expenses/ExpenseForm";
+import DriverList from "@/pages/drivers/DriverList";
+import DriverForm from "@/pages/drivers/DriverForm";
 
 function App() {
   return (
@@ -19,6 +21,9 @@ function App() {
               <Link to="/expenses" className="text-muted-foreground hover:text-foreground">
                 Expenses
               </Link>
+              <Link to="/drivers" className="text-muted-foreground hover:text-foreground">
+                Drivers
+              </Link>
             </nav>
           </div>
         </header>
@@ -31,6 +36,9 @@ function App() {
           <Route path="/expenses" element={<ExpenseList />} />
           <Route path="/expenses/new" element={<ExpenseForm />} />
           <Route path="/expenses/:id/edit" element={<ExpenseForm />} />
+          <Route path="/drivers" element={<DriverList />} />
+          <Route path="/drivers/new" element={<DriverForm />} />
+          <Route path="/drivers/:id/edit" element={<DriverForm />} />
         </Routes>
       </div>
     </BrowserRouter>
