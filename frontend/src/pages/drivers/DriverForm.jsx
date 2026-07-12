@@ -68,6 +68,12 @@ export default function DriverForm() {
     setLoading(true);
     setError("");
 
+    if (!form.license_category) {
+      setError("Please select a License Category");
+      setLoading(false);
+      return;
+    }
+
     const payload = {
       name: form.name,
       license_number: form.license_number,
@@ -139,10 +145,11 @@ export default function DriverForm() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>License Category</Label>
+                <Label>License Category *</Label>
                 <Select
                   value={form.license_category}
                   onValueChange={(v) => handleChange("license_category", v)}
+                  required
                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Select category" />
