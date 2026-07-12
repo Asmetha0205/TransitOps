@@ -21,4 +21,18 @@ def create_app(config_name=None):
         resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"].split(",")}},
     )
 
+    # Register blueprints
+    from app.vehicles.routes import vehicle_bp
+    app.register_blueprint(vehicle_bp)
+
+    # Debug: Print all registered routes
+    with app.app_context():
+        print("\n" + "="*50)
+        print("REGISTERED ROUTES:")
+        print("="*50)
+        for rule in app.url_map.iter_rules():
+            methods = ','.join(sorted(rule.methods - {'HEAD', 'OPTIONS'}))
+            print(f"{rule.endpoint:30s} {methods:20s} {rule.rule}")
+        print("="*50 + "\n")
+
     return app

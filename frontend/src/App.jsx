@@ -1,9 +1,21 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import VehiclePage from './pages/vehicles/VehiclePage';
+
 function App() {
   return (
-    <div className="flex min-h-svh items-center justify-center">
-      <p className="text-muted-foreground">TransitOps frontend initialized.</p>
-    </div>
-  )
+    <Router>
+      <Routes>
+        {/* Default route redirects to vehicles */}
+        <Route path="/" element={<Navigate to="/vehicles" replace />} />
+        
+        {/* Vehicle Management Route */}
+        <Route path="/vehicles" element={<VehiclePage />} />
+        
+        {/* Catch all - redirect to vehicles */}
+        <Route path="*" element={<Navigate to="/vehicles" replace />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
