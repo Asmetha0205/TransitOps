@@ -2,6 +2,8 @@ import os
 
 from flask import Flask
 
+from app.auth import auth_bp
+from app.auth.models import User
 from app.config import config_by_name
 from app.extensions import cors, db, jwt
 
@@ -20,5 +22,10 @@ def create_app(config_name=None):
         app,
         resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"].split(",")}},
     )
+
+    app.register_blueprint(auth_bp)
+
+    with app.app_context():
+        db.create_all()
 
     return app
